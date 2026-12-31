@@ -1,39 +1,87 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>keweidong 的个人网站</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-        .container {
-            text-align: center;
-            padding: 2rem;
-        }
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-        p {
-            font-size: 1.2rem;
-            opacity: 0.9;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0f1e">
+  <meta name="description" content="在 KW Arcade 直接玩海岸疾驰、喵炉披萨、云端邮差和萌宠搭桥赛。">
+  <title>游戏大厅 · KW Arcade</title>
+  <link rel="icon" href="pad.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="covers.webp">
+  <link rel="stylesheet" href="arcade.css">
+  <script src="sky.js" defer></script>
+  <script src="arcade.js" defer></script>
 </head>
 <body>
-    <div class="container">
-        <h1>欢迎访问我的网站!</h1>
-        <p>网站正在建设中...</p>
-        <p>keweidong.dpdns.org</p>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M20.96 5.4a5.5 5.5 0 0 0-7.78 0L12 6.58 10.82 5.4a5.5 5.5 0 0 0-7.78 7.78L12 22l8.96-8.82a5.5 5.5 0 0 0 0-7.78Z"/></symbol>
+    <symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M7.5 7.5h.01M16.5 16.5h.01M12 12h.01M16.5 7.5h.01M7.5 16.5h.01"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.7 4.6c0-1.4 1.5-2.2 2.7-1.5l12.1 7.4a1.74 1.74 0 0 1 0 3L8.4 20.9c-1.2.7-2.7-.1-2.7-1.5Z"/></symbol>
+  </svg>
+  <header>
+    <nav class="wrap" aria-label="游戏导航">
+      <a class="brand" href="./"><img src="pad.svg" width="42" height="36" alt="">KW <span>Arcade</span></a>
+      <a href="#all" class="tab" aria-current="page"><svg aria-hidden="true"><use href="#tiles"/></svg>全部游戏</a>
+      <a href="#favorites" class="tab"><svg aria-hidden="true"><use href="#heart"/></svg>我的收藏</a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <canvas aria-hidden="true"></canvas>
+      <h1>游戏大厅</h1>
+      <button class="shuffle" type="button" hidden><svg aria-hidden="true"><use href="#dice"/></svg>随机玩一款</button>
     </div>
+    <section class="wrap games" aria-label="游戏列表">
+      <article data-key="coast" style="--x:0%;--y:0%;--hue:#ff948c">
+        <a href="/CoastRush/">
+          <div class="cover"></div>
+          <div class="body">
+            <h2>海岸疾驰</h2>
+            <p>驶过海岸弯道，加速冲向终点。</p>
+            <div class="actions"><span class="type">赛车竞速</span><span class="go"><svg aria-hidden="true"><use href="#play"/></svg>开始游戏</span></div>
+          </div>
+        </a>
+      </article>
+      <article data-key="pizza" style="--x:100%;--y:0%;--hue:#ffc47b">
+        <a href="/PawPizzeria-play/">
+          <div class="cover"></div>
+          <div class="body">
+            <h2>喵炉披萨</h2>
+            <p>和猫咪一起经营海边披萨店。</p>
+            <div class="actions"><span class="type">模拟经营</span><span class="go"><svg aria-hidden="true"><use href="#play"/></svg>开始游戏</span></div>
+          </div>
+        </a>
+      </article>
+      <article data-key="post" style="--x:0%;--y:100%;--hue:#8ecbff">
+        <a href="/SkyPost-play/">
+          <div class="cover"></div>
+          <div class="body">
+            <h2>云端邮差</h2>
+            <p>带飞行兔跃上云岛，送达信件。</p>
+            <div class="actions"><span class="type">跳跃冒险</span><span class="go"><svg aria-hidden="true"><use href="#play"/></svg>开始游戏</span></div>
+          </div>
+        </a>
+      </article>
+      <article data-key="bridge" style="--x:100%;--y:100%;--hue:#60e0cd">
+        <a href="/sprint-bridge-play/">
+          <div class="cover"></div>
+          <div class="body">
+            <h2>萌宠搭桥赛</h2>
+            <p>收集同色砖块，抢先搭桥登岛。</p>
+            <div class="actions"><span class="type">休闲竞技</span><span class="go"><svg aria-hidden="true"><use href="#play"/></svg>开始游戏</span></div>
+          </div>
+        </a>
+      </article>
+    </section>
+    <section class="empty wrap" hidden>
+      <svg aria-hidden="true"><use href="#heart"/></svg>
+      <h2>还没有收藏游戏</h2>
+      <p>点一下封面上的爱心，就能在这里找到它。</p>
+      <a href="#all">浏览全部游戏</a>
+    </section>
+    <div class="toast" role="status"></div>
+  </main>
+  <footer class="wrap"><span>© keweidong</span><i aria-hidden="true"></i><span>KW ARCADE</span></footer>
 </body>
 </html>
