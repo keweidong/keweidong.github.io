@@ -7,7 +7,7 @@ button{background:none;border:none;padding:0}
 button:focus-visible,a:focus-visible{outline:3px solid #59edee;outline-offset:4px}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}
 .defs{position:absolute;width:0;height:0}
-.wrap{width:min(1220px,90%);margin-inline:auto}
+.wrap{width:min(1360px,92%);margin-inline:auto}
 header{background:#101020;border-bottom:1px solid #ffffff0f}
 nav,.brand,.tab,.shuffle,.actions,.go,footer{display:flex;align-items:center}
 nav{height:76px;gap:36px}
@@ -25,11 +25,15 @@ h1:before,h1:after{content:"";display:inline-block;width:.36em;aspect-ratio:1;ma
 .shuffle svg{transform:rotate(-15deg)}
 .shuffle:hover{background:#996cff;transform:translateY(-2px)}
 .shuffle:active{transform:translateY(3px)}
-.games{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.55vw,24px);margin-top:-12px}
+.games{--cols:5;--gap:clamp(14px,1.4vw,22px);position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap);margin-top:-12px}
+.games article{width:calc((100% + var(--gap))/var(--cols) - var(--gap) - .1px)}
 article{position:relative;background:#1b1c31;border:1px solid #33354e;border-radius:20px;box-shadow:0 12px 30px #0404102e;transition:transform .2s,border-color .2s}
 article a{display:flex;flex-direction:column;height:100%;border-radius:inherit;overflow:hidden}
 .cover{aspect-ratio:1.5;overflow:hidden;position:relative;background:#272846}
 .cover:before{content:"";position:absolute;inset:0;background:url("covers.webp") var(--x) var(--y)/200% 200% no-repeat;transform:scale(1.012);transition:transform .32s ease}
+.starweave{background:url("/StarWeave/star/night.webp") center bottom/cover}
+.starweave:before{background:url("/StarWeave/star/night.webp") center top/cover;mask-image:linear-gradient(black 20%,transparent 75%)}
+.starweave img{position:absolute;height:94%;width:auto;left:48%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);mask-image:linear-gradient(90deg,transparent,#000 6% 94%,transparent),linear-gradient(transparent,#000 5% 93%,transparent);mask-composite:intersect;transition:transform .32s ease}
 .body{padding:19px 19px 21px;flex:1;display:flex;flex-direction:column}
 h2{font-size:clamp(21px,1.67vw,26px);line-height:1.32;margin:0;letter-spacing:.015em}
 p{margin:8px 0 21px;color:var(--muted);font-size:14px}
@@ -46,6 +50,7 @@ article:hover{transform:translateY(-6px);border-color:#9573ed}
 article:hover .go{background:#7750db;color:white}
 article:hover .go svg{color:white}
 article:hover .cover:before{transform:scale(1.065)}
+article:hover .starweave img{transform:translate(-50%,-50%) rotate(-4deg) scale(1.05)}
 }
 .empty{text-align:center;padding:24px 0}
 .empty svg{width:40px;height:40px;color:var(--lavender);margin-bottom:10px}
@@ -55,16 +60,19 @@ article:hover .cover:before{transform:scale(1.065)}
 footer{justify-content:center;gap:14px;border-top:1px solid #29283f;margin-top:52px;padding:26px 0 32px;color:#9092b0;font:13px/1.45 Consolas,monospace}
 footer i{width:5px;height:5px;background:#9276db;transform:rotate(45deg)}
 footer span:last-child{letter-spacing:2px;font-size:11px}
-@media(max-width:1120px){
+@media(max-width:1350px){
 .wrap{width:94%}.body{padding:15px}.go{padding:8px 10px}.type{font-size:12px}p{font-size:13px}
 }
+@media(max-width:1199px){
+.wrap{width:min(94%,990px)}.games{--cols:3}
+}
 @media(max-width:930px){
-.wrap{width:min(91%,740px)}.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.body{padding:18px}.hero{height:248px}.type{font-size:13px}
+.wrap{width:min(91%,740px)}.games{--cols:2;--gap:20px}.body{padding:18px}.hero{height:248px}.type{font-size:13px}
 }
 @media(max-width:600px){
 nav{height:62px;gap:17px}.brand{font-size:19px}.brand img{width:31px;height:30px;margin-right:7px}.brand span{margin-left:3px}.tab{font-size:13px;gap:5px}.tab svg{width:16px}
 .hero{height:210px;gap:20px}h1{font-size:44px}.shuffle{font-size:14px;padding:9px 17px}.shuffle svg{width:17px;height:17px}
-.games{gap:14px 11px;margin-top:-4px}article{border-radius:14px}.favorite{width:33px;right:7px;top:7px}.favorite svg{width:17px}
+.games{--gap:11px;row-gap:14px;margin-top:-4px}article{border-radius:14px}.favorite{width:33px;right:7px;top:7px}.favorite svg{width:17px}
 .body{padding:12px}h2{font-size:18px}article p{display:none}.type{font-size:12px}.actions{margin-top:5px}.go{font-size:0;padding:0;width:32px;height:32px;display:grid;place-items:center;gap:0}.go svg{width:15px;height:15px;grid-area:1/1}.type:before{margin-right:5px;width:5px;height:5px}
 footer{margin-top:32px;padding:20px 0}
 }

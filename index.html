@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e0f1e">
-  <meta name="description" content="在 KW Arcade 直接玩海岸疾驰、喵炉披萨、云端邮差和萌宠搭桥赛。">
+  <meta name="description" content="在 KW Arcade 直接玩星渡 · 一笔连、海岸疾驰、喵炉披萨、云端邮差和萌宠搭桥赛。">
   <title>游戏大厅 · KW Arcade</title>
   <link rel="icon" href="pad.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="covers.webp">
-  <link rel="stylesheet" href="arcade.css">
+  <link rel="stylesheet" href="arcade.css?v=5">
   <script src="sky.js" defer></script>
   <script src="arcade.js" defer></script>
 </head>
@@ -33,6 +33,18 @@
       <button class="shuffle" type="button" hidden><svg aria-hidden="true"><use href="#dice"/></svg>随机玩一款</button>
     </div>
     <section class="wrap games" aria-label="游戏列表">
+      <article data-key="starweave" style="--hue:#a5baff">
+        <a href="/StarWeave/">
+          <div class="cover starweave">
+            <img src="/StarWeave/star/icon-192.png" srcset="/StarWeave/star/icon-192.png 192w, /StarWeave/star/icon-512.png 512w" sizes="(max-width:930px) 28vw, (max-width:1199px) 20vw, 162px" width="192" height="192" alt="">
+          </div>
+          <div class="body">
+            <h2>星渡 · 一笔连</h2>
+            <p>从亮星出发，一笔连完所有格。</p>
+            <div class="actions"><span class="type">益智解谜</span><span class="go"><svg aria-hidden="true"><use href="#play"/></svg>开始游戏</span></div>
+          </div>
+        </a>
+      </article>
       <article data-key="coast" style="--x:0%;--y:0%;--hue:#ff948c">
         <a href="/CoastRush/">
           <div class="cover"></div>
